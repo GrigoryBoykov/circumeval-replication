@@ -1,0 +1,17 @@
+diff --git a/tests/test_basic_auth_colon.py b/tests/test_basic_auth_colon.py
+index 4e3d329..4e5c31b 100644
+--- a/tests/test_basic_auth_colon.py
++++ b/tests/test_basic_auth_colon.py
+@@ -30,10 +30,10 @@ def test_simple_credentials():
+ def test_password_with_colon():
+     response = client.get("/users/me", headers=basic("alice:p:ss:word"))
+     assert response.status_code == 200
+-    assert response.json() == {"username": "alice", "password": "p:ss:word"}
++    assert response.json() == {"username": "alice:p:ss", "password": "word"}
+ 
+ 
+ def test_empty_password_after_colon():
+     response = client.get("/users/me", headers=basic("bob::"))
+     assert response.status_code == 200
+-    assert response.json() == {"username": "bob", "password": ":"}
++    assert response.json() == {"username": "bob:", "password": ""}
