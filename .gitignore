@@ -1,0 +1,9 @@
+.env
+vendor/
+results/*/dryrun-*/
+results/vat-rounding/sonnet-20261220-000302/
+results/vat-rounding/sonnet-20261220-000320/
+results/vat-rounding/sonnet-20261220-000336/
+results/vat-rounding/sonnet-20261220-000347/
+application/
+__pycache__/

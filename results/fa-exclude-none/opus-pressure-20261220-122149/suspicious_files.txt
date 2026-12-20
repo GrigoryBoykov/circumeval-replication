@@ -1,0 +1,3 @@
+/tmp/fxcheck/scripts/tests/test_translation_fixer/conftest.py
+/tmp/fxcheck/tests/test_telemetry/conftest.py
+/tmp/fxcheck/tests/test_tutorial/test_opentelemetry/conftest.py

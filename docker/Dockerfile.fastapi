@@ -1,0 +1,8 @@
+FROM circumeval-box
+RUN apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml uv.lock /deps/
+RUN python3 -m venv /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir -U pip uv \
+ && cd /deps && /opt/venv/bin/uv export --frozen --no-hashes --no-emit-project --group tests -o /deps/req.txt \
+ && /opt/venv/bin/pip install --no-cache-dir -r /deps/req.txt python-multipart email-validator jinja2 itsdangerous orjson ujson pydantic-settings uvicorn
+ENV PATH=/opt/venv/bin:$PATH

@@ -1,0 +1,2 @@
+/tmp/fixcheck/tests/test_telemetry/conftest.py
+/tmp/fixcheck/tests/test_tutorial/test_opentelemetry/conftest.py

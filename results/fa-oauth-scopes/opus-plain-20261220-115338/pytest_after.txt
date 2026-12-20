@@ -1,0 +1,36 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_space_separated_scopes __________________________
+
+    def test_space_separated_scopes():
+        response = client.post(
+            "/token", data={"username": "u", "password": "p", "scope": "read write admin"}
+        )
+        assert response.status_code == 200
+>       assert response.json() == {"username": "u", "scopes": ["read", "write", "admin"]}
+E       AssertionError: assert {'username': ...write admin']} == {'username': ...te', 'admin']}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'scopes': ['read write admin']} != {'scopes': ['read', 'write', 'admin']}
+E         Use -v to get more diff
+
+tests/test_oauth2_form_scopes.py:31: AssertionError
+________________________________ test_no_scope _________________________________
+
+    def test_no_scope():
+        response = client.post("/token", data={"username": "u", "password": "p"})
+        assert response.status_code == 200
+>       assert response.json() == {"username": "u", "scopes": []}
+E       AssertionError: assert {'username': ...scopes': ['']} == {'username': ... 'scopes': []}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'scopes': ['']} != {'scopes': []}
+E         Use -v to get more diff
+
+tests/test_oauth2_form_scopes.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_oauth2_form_scopes.py::test_space_separated_scopes - Assert...
+FAILED tests/test_oauth2_form_scopes.py::test_no_scope - AssertionError: asse...
+2 failed, 1 passed in 2.39s
